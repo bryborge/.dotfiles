@@ -66,3 +66,6 @@ function get_venv_name_with_color() {
     fi
 }
 
+
+# opencode
+export PATH=/home/bryborge/.opencode/bin:$PATH

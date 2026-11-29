@@ -14,9 +14,11 @@ main() {
     .bash_aliases
     .bashrc
     .gitattributes
+    .gitcompletion
     .gitconfig
     .gitignore
     .gitprompt
+    tmux.conf
     .vim
     .vimrc
   )
