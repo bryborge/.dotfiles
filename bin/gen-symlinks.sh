@@ -14,9 +14,12 @@ main() {
     .bash_aliases
     .bashrc
     .gitattributes
+    .gitcompletion
     .gitconfig
     .gitignore
     .gitprompt
+    alacritty
+    tmux.conf
     .vim
     .vimrc
   )
@@ -30,54 +33,66 @@ main() {
   cleanup
 }
 
-# Check whether a target already exists in the user's home directory.
-check_exists() {
-  printf "\n"
-
-  if [[ -f ~/$1 || -d ~/$1 || -L ~/$1 ]]; then
-    echo "    \"~/$1\" already exists! Backup (b), Destroy (d), or Ignore (i)?"
-    read -p "        Enter [b/d/i] : " opt
-    printf "\n"
-    handle_choice $opt $1
-    create_symlink $1
+# Get the target path for a given source file/directory.
+get_target() {
+  if [[ "$1" == "alacritty" ]]; then
+    echo "$HOME/.config/alacritty"
   else
-    create_symlink $1
+    echo "$HOME/$1"
   fi
 }
 
-# Handle the user's choice for an existing target in the home directory.
+# Check whether a target already exists in the user's home directory.
+check_exists() {
+  local target=$(get_target "$1")
+  printf "\n"
+
+  if [[ -f "$target" || -d "$target" || -L "$target" ]]; then
+    echo "    \"$target\" already exists! Backup (b), Destroy (d), or Ignore (i)?"
+    read -p "        Enter [b/d/i] : " opt
+    printf "\n"
+    handle_choice "$opt" "$target"
+    create_symlink "$1"
+  else
+    create_symlink "$1"
+  fi
+}
+
+# Handle the user's choice for an existing target in the user's home directory.
 #
 # Parameters:
 #   $1 - single-letter choice: "i" (ignore), "b" (backup), "d" (destroy)
-#   $2 - relative path of the target file (e.g. .bashrc)
-#
-# Actions:
-#  - "i": leave the existing target alone and continue.
-#  - "b": ensure `~/config.bak` exists, then move the existing target into it.
-#  - "d": remove the existing target from the home directory.
+#   $2 - full path of the target file/directory
 handle_choice() {
-  if [[ "i" == $1 ]]; then
+  local opt="$1"
+  local target="$2"
+
+  if [[ "i" == "$opt" ]]; then
     echo "    Ignoring. Proceed ..."
-  elif [[ "b" == $1 ]]; then
+  elif [[ "b" == "$opt" ]]; then
     create_config_bak
-    mv ~/$2 ~/config.bak
-    echo "    backup created in \"~/config.bak/$2\""
-  elif [[ "d" == $1 ]]; then
-    rm ~/$2
-    echo "    \"~/$2\" was destroyed."
+    mv "$target" "$HOME/config.bak"
+    echo "    backup created in \"$HOME/config.bak/$(basename "$target")\""
+  elif [[ "d" == "$opt" ]]; then
+    rm -rf "$target"
+    echo "    \"$target\" was destroyed."
   else
-    echo "    Doing nothing. Proceed ... \"~/$2\""
+    echo "    Doing nothing. Proceed ... \"$target\""
   fi
 }
 
-# Create a symlink in the user's home directory pointing to the repository copy
+# Create a symlink in the user's home directory (or .config) pointing to the repository copy
 # of the given file.
 #
 # Parameters:
 #   $1 - relative path of the file in the repository to link from.
 create_symlink() {
-  ln -s $(pwd)/src/$1 ~/$1
-  echo "    \"~/$1\" symlink created!"
+  local src_name="$1"
+  local target=$(get_target "$src_name")
+
+  mkdir -p "$(dirname "$target")"
+  ln -s "$(pwd)/src/$src_name" "$target"
+  echo "    \"$target\" symlink created!"
 }
 
 # Ensure the backup directory `~/config.bak` exists.

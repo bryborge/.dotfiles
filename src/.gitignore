@@ -21,6 +21,8 @@
 *.code-workspace
 
 # Vim
+.vim/plugged/
+.vim/autoload/plug.vim
 .*.sw[a-p]
 .*.un~
 .vim/.netrwhist
@@ -31,3 +33,4 @@
 
 .scratch/*
 napkin*
+

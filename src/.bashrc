@@ -40,13 +40,6 @@ if [ -f ~/.gitcompletion ]; then
     . ~/.gitcompletion
 fi
 
-# NODE (Fast Node Manager)
-
-if [ -d "$HOME/.local/share/fnm" ]; then
-  export PATH="$HOME/.local/share/fnm:$PATH"
-  eval "$(fnm env --shell bash)"
-fi
-
 # PROMPT
 
 export GIT_PS1_SHOWDIRTYSTATE=true
@@ -65,4 +58,7 @@ function get_venv_name_with_color() {
         echo "${BOLD_PURPLE}(${VIRTUAL_ENV##*/})${NO_COLOR} "
     fi
 }
+
+# opencode
+export PATH=/home/bryborge/.opencode/bin:$PATH
 
