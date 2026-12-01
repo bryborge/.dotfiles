@@ -62,3 +62,6 @@ function get_venv_name_with_color() {
 # opencode
 export PATH=/home/bryborge/.opencode/bin:$PATH
 
+# thefuck
+eval $(thefuck --alias)
+

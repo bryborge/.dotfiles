@@ -26,6 +26,10 @@ if !empty(glob(vim_dir . '/autoload/plug.vim'))
 	Plug 'tpope/vim-fugitive'
 	Plug 'airblade/vim-gitgutter'
 
+	" Languages
+	Plug 'prabirshrestha/vim-lsp'
+	Plug 'mattn/vim-lsp-settings'
+
 	" Look and Feel
 	Plug 'morhetz/gruvbox'
 	Plug 'preservim/nerdtree'
@@ -33,6 +37,8 @@ if !empty(glob(vim_dir . '/autoload/plug.vim'))
 
 	call plug#end()
 endif
+
+let NERDTreeShowHidden=1
 
 " Core settings --------------------------------------------------------------
 
@@ -53,14 +59,15 @@ silent! colorscheme gruvbox
 
 " Keymappings ----------------------------------------------------------------
 
-" General
-nnoremap <leader>w :write<CR>
-nnoremap <leader>q :quit<CR>
+" Git
+nnoremap <leader>gs :Git<CR>
+nnoremap <leader>gb :Git blame<CR>
+nnoremap <leader>gd :Gdiffsplit<CR>
 
 " Nerdtree
 nnoremap <leader>n :NERDTreeToggle<CR>
-let NERDTreeShowHidden=1
 
 " fvf
 nnoremap <leader>f :Files<CR>
+nnoremap <leader>g :GFiles<CR>
 
